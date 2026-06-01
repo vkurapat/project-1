@@ -4,3 +4,27 @@ author: "Var Kurapati"
 format: html
 ---
 
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+ggplot(data = penguins, 
+       aes(x = flipper_length_mm, y = body_mass_g)) +
+  geom_point(aes(color = species, shape = species), 
+             size = 3, alpha = 0.8) +
+  scale_color_manual(values = c("darkorange", "purple", "cyan4")) +
+  labs(title = "Penguin Flipper Length vs Body Mass",
+       subtitle = "Species comparison from Palmer Station, Antarctica",
+       x = "Flipper Length (mm)", 
+       y = "Body Mass (g)",
+       color = "Species", 
+       shape = "Species") +
+  theme_minimal()
+```
